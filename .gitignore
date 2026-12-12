@@ -1,2 +1,7 @@
 # Build output (hack/build.sh)
 _out/
+
+# Agent kit (hack/check-public-kit.sh)
+.gate/
+.cursor/agent-context.json
+.cursor/.text-findings

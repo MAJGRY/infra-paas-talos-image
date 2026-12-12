@@ -1,0 +1,19 @@
+---
+description: Branch, commits, pull request and merge in this repository
+alwaysApply: true
+---
+<!-- public subset of the Silesios agent kit; kit.json lists the files -->
+# Git, pull requests and merging
+
+- Branch from `origin/main`; set `git config core.autocrlf false` (LF only). Never push to `main`,
+  never force-push, never touch `release/*` branches or tags (`AGENTS.md`, "Older Talos versions").
+- Commits are conventional (`feat:`, `fix:`, `docs:`, `ci:`) with the task id at the end of the
+  subject.
+- One task, one pull request. The body says what changed and why, how it was checked, and how to
+  roll it back. For an image change it also summarises the Talos release notes and the extension
+  changes of `image.lock`.
+- A merge to `main` or `release/<version>` publishes a release when the image inputs changed. Merge
+  only with a green `build.yml` and only what the "Merge rules" of `AGENTS.md` allow, one merge at
+  a time: wait until the newest `build.yml` run on `main` is `completed`.
+- After the merge confirm the run (`gh run list --workflow build.yml --branch main --limit 1`), then
+  delete the worktree and the local branch.
