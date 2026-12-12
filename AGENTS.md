@@ -3,6 +3,14 @@
 Rules for agents and people who change this repository. `README.md` explains the images, the
 build and the files (`image.env` by hand, `image.lock` generated, `hack/*.sh`, `build.yml`).
 
+## Agent kit (public subset)
+- `.cursor/rules/` (`00-program`, `10-git-pr`, `30-hard-limits`) and `.cursor/BUGBOT.md` restate this
+  file for Cursor agents and the review bot; `.cursor/kit.json` lists them. They are a reviewed
+  subset for a public repository: no hooks, no paths or hosts of any private system.
+- Edit a kit file only together with this file, and run `hack/check-public-kit.sh`: it fails on a
+  file missing from `kit.json` and on any address, internal host, local path or ticket id.
+- A build is confirmed when the newest `build.yml` run on `main` is `success` (see "Check and verify").
+
 ## This repository is public
 - Commits, pull requests, workflow logs, release notes and images are readable by anyone. Never add
   internal hostnames, IP addresses, node or cluster inventories, cluster names, runner labels,

@@ -40,6 +40,17 @@ jobs:
           fi
       - name: em dash
         run: hack/check-em-dash.sh
+      - name: self-test, a non-public address in the kit fails the check
+        run: |
+          scratch="$(mktemp -d)"
+          cp -r .cursor AGENTS.md "${scratch}/"
+          printf 'host 10.1.2.3\n' >>"${scratch}/.cursor/BUGBOT.md"
+          if bash hack/check-public-kit.sh --root "${scratch}"; then
+            echo "check-public-kit passed on a tree with an address" >&2
+            exit 1
+          fi
+      - name: public kit
+        run: hack/check-public-kit.sh
       - name: Install crane
         run: |
           hack/install-crane.sh "${RUNNER_TEMP}/bin"

@@ -1,0 +1,11 @@
+{
+  "schema": "silesios.kit/public-v1",
+  "version": 1,
+  "note": "Reviewed public subset of the Silesios agent kit. No hooks, no program paths, no internal hosts. Checked by hack/check-public-kit.sh.",
+  "files": [
+    ".cursor/rules/00-program.mdc",
+    ".cursor/rules/10-git-pr.mdc",
+    ".cursor/rules/30-hard-limits.mdc",
+    ".cursor/BUGBOT.md"
+  ]
+}
